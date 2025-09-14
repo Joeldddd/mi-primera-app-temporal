@@ -1,32 +1,24 @@
-import React, { useState } from 'react';
-import Titulo from './Titulo';
-import TarjetaDePerfil from './TarjetaDePerfil';
-import ListaDeHabilidades from './ListaDeHabilidades';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './Navbar';
+import HomePage from './HomePage';
+import TareasPage from './TareasPage';
+import CrearTareaPage from './CrearTareaPage';
+import TareaDetallePage from './TareaDetallePage';
 
 function App() {
-  const usuario = {
-    nombre: "Damnyoul",
-    profesion: "Músico",
-    edad: 20
-  };
-
-  const [mostrarLista, setMostrarLista] = useState(true);
-  const habilidades = ['React', 'JavaScript', 'HTML'];
-
-  const toggleLista = () => setMostrarLista(!mostrarLista);
-
   return (
-    <div className="App">
-      <Titulo />
-      <TarjetaDePerfil usuario={usuario} />
-      <button onClick={toggleLista}>
-        {mostrarLista ? 'Ocultar Habilidades' : 'Mostrar Habilidades'}
-      </button>
-      {mostrarLista && <ListaDeHabilidades habilidades={habilidades} />}
+    <div>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/tareas" element={<TareasPage />} />
+        <Route path="/crear" element={<CrearTareaPage />} />
+        <Route path="/tarea/:id" element={<TareaDetallePage />} />
+      </Routes>
     </div>
   );
 }
 
 export default App;
-
 
